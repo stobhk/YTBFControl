@@ -1,6 +1,6 @@
 #import "YTBFPreferences.h"
 
-static NSString * const kDomain = @"com.ytbfcontrol.preferences";
+static NSString * const kDomain = @"com.stobhk.ytbfcontrol.preferences";
 
 @implementation YTBFPreferences
 + (instancetype)shared {

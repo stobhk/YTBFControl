@@ -81,25 +81,25 @@
         NSArray<NSString *> *keys = @[@"injected", @"ytPlayer", @"hamPlayer", @"hamBufferApplied", @"avplayerItem"];
         NSArray<NSString *> *titles = @[@"插件已注入", @"YouTube 播放器 hook", @"HAM 播放器 hook", @"HAM 缓冲配置", @"AVPlayer item hook"];
         NSString *key = keys[indexPath.row];
-        NSString *preferenceKey = [@"com.ytbfcontrol.diag." stringByAppendingString:key];
+        NSString *preferenceKey = [@"com.stobhk.ytbfcontrol.diag." stringByAppendingString:key];
         BOOL active = [NSUserDefaults.standardUserDefaults boolForKey:preferenceKey];
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:nil];
         cell.textLabel.text = titles[indexPath.row];
         if (indexPath.row == 1 || indexPath.row == 2) {
-            NSString *installedKey = [@"com.ytbfcontrol.diag." stringByAppendingString:(indexPath.row == 1 ? @"ytPlayerInstalled" : @"hamPlayerInstalled")];
+            NSString *installedKey = [@"com.stobhk.ytbfcontrol.diag." stringByAppendingString:(indexPath.row == 1 ? @"ytPlayerInstalled" : @"hamPlayerInstalled")];
             BOOL installed = [NSUserDefaults.standardUserDefaults boolForKey:installedKey];
             cell.detailTextLabel.text = active ? @"已触发" : (installed ? @"已安装 · 尚未触发" : @"未找到类/方法");
         } else if (indexPath.row == 3) {
-            BOOL installed = [NSUserDefaults.standardUserDefaults boolForKey:@"com.ytbfcontrol.diag.hamLoaderInstalled"];
+            BOOL installed = [NSUserDefaults.standardUserDefaults boolForKey:@"com.stobhk.ytbfcontrol.diag.hamLoaderInstalled"];
             cell.detailTextLabel.text = active ? @"HAM 预读目标已写入" : (installed ? @"loader 已安装 · 尚未写入" : @"未找到 HAM ABR loader");
         } else if (indexPath.row == 4) {
-            BOOL installed = [NSUserDefaults.standardUserDefaults boolForKey:@"com.ytbfcontrol.diag.avplayerInstalled"];
+            BOOL installed = [NSUserDefaults.standardUserDefaults boolForKey:@"com.stobhk.ytbfcontrol.diag.avplayerInstalled"];
             cell.detailTextLabel.text = active ? @"已触发" : (installed ? @"已安装 · 尚未观察到 item" : @"未安装");
         } else {
             cell.detailTextLabel.text = active ? @"已触发" : @"尚未触发";
         }
         if (indexPath.row == 0) {
-            NSString *version = [NSUserDefaults.standardUserDefaults stringForKey:@"com.ytbfcontrol.diag.version"] ?: @"未知";
+            NSString *version = [NSUserDefaults.standardUserDefaults stringForKey:@"com.stobhk.ytbfcontrol.diag.version"] ?: @"未知";
             cell.detailTextLabel.text = [NSString stringWithFormat:@"%@ · %@", cell.detailTextLabel.text, version];
         }
         cell.selectionStyle = UITableViewCellSelectionStyleNone;

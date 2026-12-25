@@ -1,4 +1,4 @@
 .DS_Store
 .theos/
 packages/*
-!packages/com.ytbfcontrol.tweak_0.1.0-22+debug_iphoneos-arm64.deb
+!packages/com.stobhk.ytbfcontrol_*.deb

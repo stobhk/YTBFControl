@@ -89,23 +89,23 @@ static void YTBFSave(BOOL enabled, NSInteger preset, NSInteger custom, BOOL preb
         NSString *key = diagKeys[i], *title = diagTitles[i], *installedKey = installedKeys[i], *hint = diagHints[i];
         NSString *(^detailBlock)(void) = ^NSString *{
             NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
-            BOOL active = [d boolForKey:[@"com.ytbfcontrol.diag." stringByAppendingString:key]];
+            BOOL active = [d boolForKey:[@"com.stobhk.ytbfcontrol.diag." stringByAppendingString:key]];
             NSString *result;
             if (i == 0) result = active ? @"已触发" : @"尚未触发";
-            else if (i == 5) result = [[d stringForKey:@"com.ytbfcontrol.diag.bufferMeasurement"] isEqualToString:@"measured"]
-                ? [NSString stringWithFormat:@"实测已缓冲 %.1f 秒", [d doubleForKey:@"com.ytbfcontrol.diag.bufferMeasuredSeconds"]]
+            else if (i == 5) result = [[d stringForKey:@"com.stobhk.ytbfcontrol.diag.bufferMeasurement"] isEqualToString:@"measured"]
+                ? [NSString stringWithFormat:@"实测已缓冲 %.1f 秒", [d doubleForKey:@"com.stobhk.ytbfcontrol.diag.bufferMeasuredSeconds"]]
                 : @"当前 HAM item 未提供可读取的缓冲区间";
             else if (i == 3) {
                 if (active) {
-                    NSString *phase = [d stringForKey:@"com.ytbfcontrol.diag.hamBufferPhase"];
-                    NSInteger seconds = [d integerForKey:@"com.ytbfcontrol.diag.hamRequestedSeconds"];
+                    NSString *phase = [d stringForKey:@"com.stobhk.ytbfcontrol.diag.hamBufferPhase"];
+                    NSInteger seconds = [d integerForKey:@"com.stobhk.ytbfcontrol.diag.hamRequestedSeconds"];
                     result = [phase isEqualToString:@"before-load"]
                         ? [NSString stringWithFormat:@"字段写入 · load 前 · %ld 秒目标", (long)seconds]
                         : [NSString stringWithFormat:@"字段写入 · load 后（可能太迟）· %ld 秒目标", (long)seconds];
-                } else result = [d boolForKey:[@"com.ytbfcontrol.diag." stringByAppendingString:installedKey]] ? hint : @"未找到 HAM ABR loader / 配置对象";
+                } else result = [d boolForKey:[@"com.stobhk.ytbfcontrol.diag." stringByAppendingString:installedKey]] ? hint : @"未找到 HAM ABR loader / 配置对象";
             }
-            else result = active ? @"已触发" : ([d boolForKey:[@"com.ytbfcontrol.diag." stringByAppendingString:installedKey]] ? hint : @"未找到类/方法");
-            if (i == 0) result = [result stringByAppendingFormat:@" · %@", [d stringForKey:@"com.ytbfcontrol.diag.version"] ?: @"未知"];
+            else result = active ? @"已触发" : ([d boolForKey:[@"com.stobhk.ytbfcontrol.diag." stringByAppendingString:installedKey]] ? hint : @"未找到类/方法");
+            if (i == 0) result = [result stringByAppendingFormat:@" · %@", [d stringForKey:@"com.stobhk.ytbfcontrol.diag.version"] ?: @"未知"];
             return result;
         };
         [rows addObject:[%c(YTSettingsSectionItem) itemWithTitle:title titleDescription:nil accessibilityIdentifier:[@"YTBFDiag-" stringByAppendingString:key] detailTextBlock:detailBlock selectBlock:^BOOL(id cell, NSUInteger index) {

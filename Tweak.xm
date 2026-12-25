@@ -12,9 +12,13 @@ static NSHashTable *gYTBFHAMConfigs;
 static __weak id gYTBFCurrentHAMItem;
 static NSTimer *gYTBFBufferMeterTimer;
 
+#ifndef YTBFCONTROL_VERSION
+#define YTBFCONTROL_VERSION @"unknown"
+#endif
+
 static void YTBFSetDiagnostic(NSString *key, id value) {
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    [defaults setObject:value forKey:[@"com.ytbfcontrol.diag." stringByAppendingString:key]];
+    [defaults setObject:value forKey:[@"com.stobhk.ytbfcontrol.diag." stringByAppendingString:key]];
     [defaults synchronize];
 }
 
@@ -401,7 +405,7 @@ static void YTBFInstallPrivatePlayerHooks(NSUInteger attemptsLeft) {
     @autoreleasepool {
         if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.google.ios.youtube"]) return;
         YTBFSetDiagnostic(@"injected", @YES);
-        YTBFSetDiagnostic(@"version", @"0.1.0-HAM-NoOverlay");
+        YTBFSetDiagnostic(@"version", YTBFCONTROL_VERSION);
         YTBFSetDiagnostic(@"avplayerItem", @NO);
         YTBFSetDiagnostic(@"ytPlayer", @NO);
         YTBFSetDiagnostic(@"hamPlayer", @NO);
